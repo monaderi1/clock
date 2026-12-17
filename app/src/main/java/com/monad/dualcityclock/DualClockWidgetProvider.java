@@ -1,6 +1,7 @@
 package com.monad.dualcityclock;
 
 import android.app.PendingIntent;
+import android.app.AlarmManager;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
@@ -9,17 +10,55 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.widget.RemoteViews;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 public class DualClockWidgetProvider extends AppWidgetProvider {
+    private static final String REFRESH_DATE = "com.monad.dualcityclock.REFRESH_DATE";
+    private static final ZoneId TEHRAN = ZoneId.of("Asia/Tehran");
+
+    private static PendingIntent dateAlarm(Context context) {
+        Intent intent = new Intent(context, DualClockWidgetProvider.class).setAction(REFRESH_DATE);
+        return PendingIntent.getBroadcast(context, 31, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    private static void scheduleDateRefresh(Context context) {
+        AlarmManager alarm = context.getSystemService(AlarmManager.class);
+        if (alarm == null) return;
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(context, DualClockWidgetProvider.class));
+        boolean tehranSelected = CityDate.isTehran(CityCatalog.CITIES[CityCatalog.firstIndex(context)].zone)
+            || CityDate.isTehran(CityCatalog.CITIES[CityCatalog.secondIndex(context)].zone);
+        if (ids.length == 0 || !tehranSelected) {
+            alarm.cancel(dateAlarm(context));
+            return;
+        }
+        long midnight = ZonedDateTime.now(TEHRAN).toLocalDate().plusDays(1)
+            .atStartOfDay(TEHRAN).toInstant().toEpochMilli();
+        // Non-wakeup alarm: no exact-alarm permission or background service.
+        alarm.setAndAllowWhileIdle(AlarmManager.RTC, midnight, dateAlarm(context));
+    }
+
+    @Override
+    public void onDisabled(Context context) {
+        AlarmManager alarm = context.getSystemService(AlarmManager.class);
+        if (alarm != null) alarm.cancel(dateAlarm(context));
+    }
+
     @Override
     public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
-        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) updateAll(context);
+        String action = intent.getAction();
+        if (REFRESH_DATE.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)
+            || Intent.ACTION_TIME_CHANGED.equals(action) || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+            || Intent.ACTION_BOOT_COMPLETED.equals(action)) updateAll(context);
     }
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] widgetIds) {
         for (int id : widgetIds) updateOne(context, manager, id);
+        scheduleDateRefresh(context);
     }
 
     @Override
@@ -33,6 +72,13 @@ public class DualClockWidgetProvider extends AppWidgetProvider {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         ComponentName provider = new ComponentName(context, DualClockWidgetProvider.class);
         for (int id : manager.getAppWidgetIds(provider)) updateOne(context, manager, id);
+        scheduleDateRefresh(context);
+    }
+
+    private static void setDateFormat(RemoteViews views, int viewId, String zone, long now) {
+        String format = CityDate.clockFormat(zone, now);
+        views.setCharSequence(viewId, "setFormat12Hour", format);
+        views.setCharSequence(viewId, "setFormat24Hour", format);
     }
 
     private static void updateOne(Context context, AppWidgetManager manager, int widgetId) {
@@ -47,6 +93,9 @@ public class DualClockWidgetProvider extends AppWidgetProvider {
         views.setString(R.id.clock_right, "setTimeZone", second.zone);
         views.setString(R.id.date_left, "setTimeZone", first.zone);
         views.setString(R.id.date_right, "setTimeZone", second.zone);
+        long now = System.currentTimeMillis();
+        setDateFormat(views, R.id.date_left, first.zone, now);
+        setDateFormat(views, R.id.date_right, second.zone, now);
 
         Bundle options = manager.getAppWidgetOptions(widgetId);
         float widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
