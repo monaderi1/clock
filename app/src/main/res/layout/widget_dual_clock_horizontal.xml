@@ -21,6 +21,10 @@
             android:id="@+id/clock_left"
             style="@style/WidgetTime"
             android:timeZone="Australia/Melbourne" />
+        <TextClock
+            android:id="@+id/date_left"
+            style="@style/WidgetDate"
+            android:timeZone="Australia/Melbourne" />
     </LinearLayout>
     <TextView
         android:layout_width="1dp"
@@ -41,6 +45,10 @@
         <TextClock
             android:id="@+id/clock_right"
             style="@style/WidgetTime"
+            android:timeZone="Asia/Tehran" />
+        <TextClock
+            android:id="@+id/date_right"
+            style="@style/WidgetDate"
             android:timeZone="Asia/Tehran" />
     </LinearLayout>
 </LinearLayout>
