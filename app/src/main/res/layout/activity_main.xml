@@ -27,7 +27,7 @@
         <LinearLayout
             android:id="@+id/preview_container"
             android:layout_width="match_parent"
-            android:layout_height="218dp"
+            android:layout_height="254dp"
             android:layout_marginTop="20dp"
             android:gravity="center"
             android:orientation="vertical"
@@ -47,6 +47,10 @@
                 <TextClock
                     android:id="@+id/preview_clock_left"
                     style="@style/PreviewClock"
+                    android:timeZone="Australia/Melbourne" />
+                <TextClock
+                    android:id="@+id/preview_date_left"
+                    style="@style/WidgetDate"
                     android:timeZone="Australia/Melbourne" />
             </LinearLayout>
             <View
@@ -68,6 +72,10 @@
                 <TextClock
                     android:id="@+id/preview_clock_right"
                     style="@style/PreviewClock"
+                    android:timeZone="Asia/Tehran" />
+                <TextClock
+                    android:id="@+id/preview_date_right"
+                    style="@style/WidgetDate"
                     android:timeZone="Asia/Tehran" />
             </LinearLayout>
         </LinearLayout>
