@@ -12,6 +12,12 @@ import android.widget.RemoteViews;
 
 public class DualClockWidgetProvider extends AppWidgetProvider {
     @Override
+    public void onReceive(Context context, Intent intent) {
+        super.onReceive(context, intent);
+        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) updateAll(context);
+    }
+
+    @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] widgetIds) {
         for (int id : widgetIds) updateOne(context, manager, id);
     }
@@ -39,6 +45,8 @@ public class DualClockWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.city_right, second.label);
         views.setString(R.id.clock_left, "setTimeZone", first.zone);
         views.setString(R.id.clock_right, "setTimeZone", second.zone);
+        views.setString(R.id.date_left, "setTimeZone", first.zone);
+        views.setString(R.id.date_right, "setTimeZone", second.zone);
 
         Bundle options = manager.getAppWidgetOptions(widgetId);
         float widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
@@ -46,7 +54,8 @@ public class DualClockWidgetProvider extends AppWidgetProvider {
         if (widthDp < 100) widthDp = 250;
         if (heightDp < 70) heightDp = 180;
         float clockWidth = stacked ? widthDp - 28f : (widthDp - 38f) / 2f;
-        float clockHeight = stacked ? (heightDp - 31f) / 2f - 19f : heightDp - 40f;
+        float dateHeight = 18f * context.getResources().getDisplayMetrics().scaledDensity / context.getResources().getDisplayMetrics().density;
+        float clockHeight = (stacked ? (heightDp - 31f) / 2f - 19f : heightDp - 40f) - dateHeight;
         float displaySize = ClockSettings.fittedSp(context, ClockSettings.fontSize(context),
             Math.max(clockWidth, 40f), Math.max(clockHeight, 30f));
         views.setTextViewTextSize(R.id.clock_left, TypedValue.COMPLEX_UNIT_SP, displaySize);
