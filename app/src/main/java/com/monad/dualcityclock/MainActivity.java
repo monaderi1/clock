@@ -17,7 +17,7 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
     private Spinner firstCity, secondCity, displayLayout;
     private TextView firstLabel, secondLabel, sizeLabel;
-    private TextClock firstClock, secondClock;
+    private TextClock firstClock, secondClock, firstDate, secondDate;
     private LinearLayout previewContainer, firstPanel, secondPanel;
     private View separator;
     private SeekBar fontSeek;
@@ -36,6 +36,8 @@ public class MainActivity extends Activity {
         secondLabel = findViewById(R.id.preview_city_right);
         firstClock = findViewById(R.id.preview_clock_left);
         secondClock = findViewById(R.id.preview_clock_right);
+        firstDate = findViewById(R.id.preview_date_left);
+        secondDate = findViewById(R.id.preview_date_right);
         previewContainer = findViewById(R.id.preview_container);
         firstPanel = findViewById(R.id.preview_panel_left);
         secondPanel = findViewById(R.id.preview_panel_right);
@@ -110,11 +112,13 @@ public class MainActivity extends Activity {
         secondLabel.setText(second.label);
         firstClock.setTimeZone(first.zone);
         secondClock.setTimeZone(second.zone);
+        firstDate.setTimeZone(first.zone);
+        secondDate.setTimeZone(second.zone);
         sizeLabel.setText("Clock size: " + requestedSize() + " sp");
         boolean stacked = isStacked();
         previewContainer.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams frame = (LinearLayout.LayoutParams) previewContainer.getLayoutParams();
-        frame.height = dp(stacked ? 218 : 152);
+        frame.height = dp(stacked ? 254 : 170);
         previewContainer.setLayoutParams(frame);
         if (stacked) {
             firstPanel.setLayoutParams(new LinearLayout.LayoutParams(-1, 0, 1));
@@ -128,7 +132,7 @@ public class MainActivity extends Activity {
         previewContainer.post(() -> {
             float density = getResources().getDisplayMetrics().density;
             float w = (stacked ? firstPanel.getWidth() : firstPanel.getWidth() - dp(6)) / density;
-            float h = (firstPanel.getHeight() - dp(25)) / density;
+            float h = (firstPanel.getHeight() - dp(25) - firstDate.getHeight()) / density;
             float font = ClockSettings.fittedSp(this, requestedSize(), Math.max(w, 40), Math.max(h, 30));
             firstClock.setTextSize(TypedValue.COMPLEX_UNIT_SP, font);
             secondClock.setTextSize(TypedValue.COMPLEX_UNIT_SP, font);
