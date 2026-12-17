@@ -152,7 +152,7 @@ public class MainActivity extends Activity {
         boolean stacked = isStacked();
         previewContainer.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams frame = (LinearLayout.LayoutParams) previewContainer.getLayoutParams();
-        frame.height = dp(stacked ? 254 : 170);
+        frame.height = dp(stacked ? 278 : 182);
         previewContainer.setLayoutParams(frame);
         if (stacked) {
             firstPanel.setLayoutParams(new LinearLayout.LayoutParams(-1, 0, 1));
