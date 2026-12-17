@@ -3,12 +3,12 @@
 Two big 24-hour live clocks on your Android Home screen. Default cities are Melbourne and Tehran; 42 built-in cities in total.
 
 ## Features
-- Large live `HH:mm` clocks with each city’s local Gregorian date (`dd/MM/yyyy`). Dates update automatically using the selected time zones.
+- Large live `HH:mm` clocks with each city’s local date. Tehran uses the Solar Hijri calendar (`yyyy/MM/dd`, Persian digits); other cities use Gregorian (`dd/MM/yyyy`). Dates follow their respective time zones.
 - Adjustable clock font size (36–100sp) with live preview in settings.
 - Vertical stacked layout (default, gives numbers more width) or horizontal side-by-side layout.
 - Automatically scales numbers down if the widget's current size is too small. **Resize the Home widget to make the numbers truly bigger**.
 - Choose two cities, swap their positions, and update all widgets. Time zones respect daylight-saving rules.
-- No network connection, runtime permissions, alarm, or background service required. `TextClock` manages live updates.
+- No network connection, runtime permissions, or background service required. `TextClock` manages live times and Gregorian dates. A non-wakeup inexact alarm refreshes the Persian date at or after Tehran midnight; Android may delay delivery while idle.
 
 ## Build and install through GitHub Actions
 1. Open the **Actions** tab of this GitHub repository.
