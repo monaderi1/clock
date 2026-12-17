@@ -1,7 +1,7 @@
 name: Build Android APK
 on:
   push:
-    branches: [main, v1.3-local-dates]
+    branches: [main, v1.3-local-dates, v1.4-persian-date]
   workflow_dispatch:
 permissions:
   contents: write
