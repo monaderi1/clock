@@ -2,6 +2,8 @@ package com.monad.dualcityclock;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.AdapterView;
@@ -21,6 +23,39 @@ public class MainActivity extends Activity {
     private LinearLayout previewContainer, firstPanel, secondPanel;
     private View separator;
     private SeekBar fontSeek;
+    private final Handler dateHandler = new Handler(Looper.getMainLooper());
+    private final Runnable dateTick = new Runnable() {
+        @Override public void run() {
+            refreshDates();
+            dateHandler.postDelayed(this, 60000L - System.currentTimeMillis() % 60000L);
+        }
+    };
+
+    @Override protected void onResume() {
+        super.onResume();
+        dateHandler.removeCallbacks(dateTick);
+        dateTick.run();
+    }
+
+    @Override protected void onPause() {
+        dateHandler.removeCallbacks(dateTick);
+        super.onPause();
+    }
+
+    private void refreshDates() {
+        if (firstCity == null || secondCity == null || firstDate == null || secondDate == null
+            || firstCity.getSelectedItemPosition() < 0 || secondCity.getSelectedItemPosition() < 0) return;
+        long now = System.currentTimeMillis();
+        setPreviewDate(firstDate, CityCatalog.CITIES[firstCity.getSelectedItemPosition()].zone, now);
+        setPreviewDate(secondDate, CityCatalog.CITIES[secondCity.getSelectedItemPosition()].zone, now);
+    }
+
+    private static void setPreviewDate(TextClock clock, String zone, long now) {
+        clock.setTimeZone(zone);
+        String format = CityDate.clockFormat(zone, now);
+        clock.setFormat12Hour(format);
+        clock.setFormat24Hour(format);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -112,8 +147,7 @@ public class MainActivity extends Activity {
         secondLabel.setText(second.label);
         firstClock.setTimeZone(first.zone);
         secondClock.setTimeZone(second.zone);
-        firstDate.setTimeZone(first.zone);
-        secondDate.setTimeZone(second.zone);
+        refreshDates();
         sizeLabel.setText("Clock size: " + requestedSize() + " sp");
         boolean stacked = isStacked();
         previewContainer.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
