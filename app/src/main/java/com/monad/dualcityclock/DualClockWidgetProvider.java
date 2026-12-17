@@ -103,7 +103,7 @@ public class DualClockWidgetProvider extends AppWidgetProvider {
         if (widthDp < 100) widthDp = 250;
         if (heightDp < 70) heightDp = 180;
         float clockWidth = stacked ? widthDp - 28f : (widthDp - 38f) / 2f;
-        float dateHeight = 18f * context.getResources().getDisplayMetrics().scaledDensity / context.getResources().getDisplayMetrics().density;
+        float dateHeight = 28f * context.getResources().getDisplayMetrics().scaledDensity / context.getResources().getDisplayMetrics().density;
         float clockHeight = (stacked ? (heightDp - 31f) / 2f - 19f : heightDp - 40f) - dateHeight;
         float displaySize = ClockSettings.fittedSp(context, ClockSettings.fontSize(context),
             Math.max(clockWidth, 40f), Math.max(clockHeight, 30f));
