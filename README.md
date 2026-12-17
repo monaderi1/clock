@@ -3,7 +3,7 @@
 Two big 24-hour live clocks on your Android Home screen. Default cities are Melbourne and Tehran; 42 built-in cities in total.
 
 ## Features
-- Large live `HH:mm` clocks, no dates, no clutter.
+- Large live `HH:mm` clocks with each city’s local Gregorian date (`dd/MM/yyyy`). Dates update automatically using the selected time zones.
 - Adjustable clock font size (36–100sp) with live preview in settings.
 - Vertical stacked layout (default, gives numbers more width) or horizontal side-by-side layout.
 - Automatically scales numbers down if the widget's current size is too small. **Resize the Home widget to make the numbers truly bigger**.
