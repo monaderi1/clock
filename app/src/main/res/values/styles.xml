@@ -36,9 +36,10 @@
         <item name="android:gravity">center</item>
         <item name="android:singleLine">true</item>
         <item name="android:includeFontPadding">false</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">#DDE7F7</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">22sp<
+        <item name="android:textStyle">bold</item/item>
+        <item name="android:textColor">#FFFFFF</item>
         <item name="android:format12Hour">dd/MM/yyyy</item>
         <item name="android:format24Hour">dd/MM/yyyy</item>
     </style>
